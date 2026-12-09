@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kairos ご提案 | LP制作・月額パートナーシップのご提案</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#1B2A4A;
+    --slate:#3E5C76;
+    --fog:#748CAB;
+    --sand:#F0EBD8;
+    --coral:#DD6E42;
+    --white:#FAF9F6;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Zen Kaku Gothic New', sans-serif;
+    background:var(--sand);
+    color:var(--navy);
+    line-height:1.8;
+    overflow-x:hidden;
+  }
+  h1,h2,h3,.en{
+    font-family:'Space Grotesk', sans-serif;
+  }
+  .wrap{
+    max-width:1040px;
+    margin:0 auto;
+    padding:0 24px;
+  }
+
+  /* ===== HERO ===== */
+  .hero{
+    position:relative;
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    background:
+      linear-gradient(135deg, var(--navy) 0%, var(--slate) 55%, var(--fog) 100%);
+    color:var(--white);
+    overflow:hidden;
+    padding:80px 0 60px;
+  }
+  .hero::before{
+    content:"";
+    position:absolute;
+    right:-10%;
+    top:-20%;
+    width:600px;
+    height:600px;
+    background:conic-gradient(from 90deg, rgba(221,110,66,0.25), transparent 60%);
+    border-radius:50%;
+    filter:blur(20px);
+  }
+  .hero-steps{
+    position:absolute;
+    right:5%;
+    bottom:0;
+    display:flex;
+    align-items:flex-end;
+    gap:10px;
+    opacity:0.5;
+  }
+  .hero-steps div{
+    width:34px;
+    background:linear-gradient(180deg, rgba(240,235,216,0.9), rgba(240,235,216,0.3));
+    border-radius:4px 4px 0 0;
+  }
+  .hero-steps div:nth-child(1){height:40px;}
+  .hero-steps div:nth-child(2){height:80px;}
+  .hero-steps div:nth-child(3){height:130px;}
+  .hero-steps div:nth-child(4){height:190px;}
+
+  .hero-inner{position:relative; z-index:2;}
+  .tag{
+    display:inline-block;
+    font-size:12px;
+    letter-spacing:0.2em;
+    padding:6px 14px;
+    border:1px solid rgba(250,249,246,0.5);
+    border-radius:999px;
+    margin-bottom:28px;
+    color:var(--sand);
+  }
+  .hero h1{
+    font-size:clamp(32px,5.2vw,58px);
+    font-weight:700;
+    line-height:1.4;
+    margin-bottom:24px;
+    max-width:760px;
+  }
+  .hero h1 span{
+    color:var(--coral);
+  }
+  .hero p.lead{
+    font-size:16px;
+    max-width:560px;
+    color:rgba(250,249,246,0.85);
+    margin-bottom:36px;
+  }
+  .from-kairos{
+    font-size:13px;
+    letter-spacing:0.1em;
+    color:var(--fog);
+  }
+
+  /* ===== SECTION COMMON ===== */
+  section{
+    padding:100px 0;
+    position:relative;
+  }
+  .section-label{
+    font-family:'Space Grotesk', sans-serif;
+    font-size:13px;
+    letter-spacing:0.25em;
+    color:var(--coral);
+    margin-bottom:14px;
+    text-transform:uppercase;
+  }
+  .section-title{
+    font-size:clamp(24px,3.4vw,34px);
+    font-weight:700;
+    color:var(--navy);
+    margin-bottom:40px;
+    max-width:680px;
+  }
+
+  /* ===== UNDERSTANDING ===== */
+  .understand{
+    background:var(--white);
+    border-top:1px solid rgba(27,42,74,0.08);
+    border-bottom:1px solid rgba(27,42,74,0.08);
+  }
+  .understand-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:40px;
+  }
+  .understand-card{
+    background:var(--sand);
+    border-radius:14px;
+    padding:30px 28px;
+    border-left:4px solid var(--coral);
+  }
+  .understand-card h3{
+    font-size:16px;
+    margin-bottom:10px;
+    color:var(--navy);
+  }
+  .understand-card p{
+    font-size:14px;
+    color:var(--slate);
+  }
+  .quote{
+    margin-top:50px;
+    font-size:18px;
+    color:var(--navy);
+    border-left:3px solid var(--coral);
+    padding-left:20px;
+    font-weight:500;
+  }
+
+  /* ===== VALUE CARDS ===== */
+  .value-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:24px;
+  }
+  .value-card{
+    background:linear-gradient(160deg, #ffffff 0%, var(--white) 100%);
+    border:1px solid rgba(27,42,74,0.1);
+    border-radius:16px;
+    padding:32px 26px;
+    transition:transform .25s ease, box-shadow .25s ease;
+  }
+  .value-card:hover{
+    transform:translateY(-6px);
+    box-shadow:0 20px 40px rgba(27,42,74,0.12);
+  }
+  .value-num{
+    font-family:'Space Grotesk', sans-serif;
+    font-size:13px;
+    color:var(--coral);
+    letter-spacing:0.15em;
+    margin-bottom:18px;
+    display:block;
+  }
+  .value-icon{
+    width:44px;
+    height:44px;
+    border-radius:10px;
+    margin-bottom:20px;
+    background:linear-gradient(135deg, var(--navy), var(--slate));
+    position:relative;
+  }
+  .value-icon::after{
+    content:"";
+    position:absolute;
+    inset:12px;
+    border:2px solid var(--coral);
+    border-radius:4px;
+  }
+  .value-card h3{
+    font-size:17px;
+    margin-bottom:12px;
+    color:var(--navy);
+  }
+  .value-card p{
+    font-size:13.5px;
+    color:var(--slate);
+  }
+
+  /* ===== FLOW / TIMELINE ===== */
+  .flow{
+    background:var(--navy);
+    color:var(--white);
+  }
+  .flow .section-title{color:var(--white);}
+  .timeline{
+    position:relative;
+    padding-left:30px;
+    margin-top:20px;
+  }
+  .timeline::before{
+    content:"";
+    position:absolute;
+    left:9px;
+    top:6px;
+    bottom:6px;
+    width:2px;
+    background:linear-gradient(180deg, var(--coral), var(--fog));
+  }
+  .t-item{
+    position:relative;
+    padding:0 0 46px 26px;
+  }
+  .t-item:last-child{padding-bottom:0;}
+  .t-item::before{
+    content:"";
+    position:absolute;
+    left:-30px;
+    top:4px;
+    width:20px;
+    height:20px;
+    border-radius:50%;
+    background:var(--sand);
+    border:3px solid var(--coral);
+  }
+  .t-item .t-label{
+    font-family:'Space Grotesk', sans-serif;
+    font-size:12px;
+    letter-spacing:0.15em;
+    color:var(--fog);
+    margin-bottom:6px;
+    text-transform:uppercase;
+  }
+  .t-item h3{
+    font-size:18px;
+    margin-bottom:8px;
+    color:var(--sand);
+  }
+  .t-item p{
+    font-size:14px;
+    color:rgba(250,249,246,0.75);
+    max-width:520px;
+  }
+
+  /* ===== CLOSING ===== */
+  .closing{
+    background:
+      radial-gradient(circle at 20% 20%, rgba(221,110,66,0.12), transparent 50%),
+      var(--sand);
+    text-align:center;
+  }
+  .closing-box{
+    background:var(--white);
+    border-radius:22px;
+    padding:60px 40px;
+    border:1px solid rgba(27,42,74,0.08);
+    max-width:720px;
+    margin:0 auto;
+  }
+  .closing h2{
+    font-size:clamp(24px,3.6vw,32px);
+    color:var(--navy);
+    margin-bottom:18px;
+  }
+  .closing p{
+    color:var(--slate);
+    font-size:14.5px;
+    max-width:520px;
+    margin:0 auto 34px;
+  }
+  .cta-btn{
+    display:inline-block;
+    background:var(--coral);
+    color:var(--white);
+    padding:16px 42px;
+    border-radius:999px;
+    font-weight:700;
+    font-size:15px;
+    letter-spacing:0.05em;
+    text-decoration:none;
+    box-shadow:0 14px 30px rgba(221,110,66,0.35);
+    transition:transform .2s ease;
+  }
+  .cta-btn:hover{transform:translateY(-3px);}
+  .closing .sign{
+    margin-top:40px;
+    font-size:12px;
+    color:var(--fog);
+    letter-spacing:0.1em;
+  }
+
+  footer{
+    text-align:center;
+    padding:30px 0;
+    font-size:12px;
+    color:var(--slate);
+    background:var(--sand);
+  }
+
+  @media (max-width:760px){
+    .understand-grid{grid-template-columns:1fr;}
+    .value-grid{grid-template-columns:1fr;}
+    .hero-steps{display:none;}
+    section{padding:70px 0;}
+  }
+</style>
+</head>
+<body>
+
+<section class="hero">
+  <div class="hero-steps">
+    <div></div><div></div><div></div><div></div>
+  </div>
+  <div class="wrap hero-inner">
+    <span class="tag">PROPOSAL FROM KAIROS</span>
+    <h1>テスト依頼の<span>11円</span>から、<br>月額パートナーシップへ。</h1>
+    <p class="lead">
+      fds0725様が描く「応募→テスト→単発→月額」という段階的な関係構築に、
+      Kairosは制作チームとして伴走します。AI画像生成、LP構築、サーバーまわりの理解——
+      一つのチームで完結させることが、スピードと信頼の両方を生みます。
+    </p>
+    <div class="from-kairos">Kairos（Web制作・システム開発チーム）よりご提案</div>
+  </div>
+</section>
+
+<section class="understand">
+  <div class="wrap">
+    <div class="section-label">Understanding</div>
+    <h2 class="section-title">この募集を、私たちはこう読み解きました。</h2>
+    <div class="understand-grid">
+      <div class="understand-card">
+        <h3>「まずは11円」の本当の意図</h3>
+        <p>金額ではなく、相性と信頼を確かめるための第一歩。ここで誠実にクオリティを示せるかどうかが、月額10万円〜の継続契約につながると理解しています。</p>
+      </div>
+      <div class="understand-card">
+        <h3>画像制作だけでは終わらない依頼</h3>
+        <p>AIを活用した画像作成に加え、LPのサイト構築、サーバー設定への理解まで求められています。これは単発の作業者ではなく「チーム」を探しているご依頼だと捉えています。</p>
+      </div>
+      <div class="understand-card">
+        <h3>継続を前提にした関係構築</h3>
+        <p>単発依頼→月額契約という流れは、毎回ゼロから説明する手間をなくし、スピード感を持って仕組み化していきたいというご意向の表れだと考えます。</p>
+      </div>
+      <div class="understand-card">
+        <h3>マーケティング視点への期待</h3>
+        <p>応募方法に「マーケティング歴」を問う項目があることから、作るだけでなく成果につながるLPを求めていらっしゃると理解しています。</p>
+      </div>
+    </div>
+    <p class="quote">
+      だからこそ私たちは、1回のテスト依頼を「採用試験」ではなく「最初の共同作業」として捉え、本気のアウトプットをお届けします。
+    </p>
+  </div>
+</section>
+
+<section class="values">
+  <div class="wrap">
+    <div class="section-label">What Kairos Offers</div>
+    <h2 class="section-title">Kairosが提供できる価値</h2>
+    <div class="value-grid">
+
+      <div class="value-card">
+        <span class="value-num">01</span>
+        <div class="value-icon"></div>
+        <h3>AI×デザインの両立</h3>
+        <p>AIによる画像生成・編集と、人の目によるブラッシュアップを組み合わせ、スピードとクオリティを同時に実現します。</p>
+      </div>
+
+      <div class="value-card">
+        <span class="value-num">02</span>
+        <div class="value-icon"></div>
+        <h3>LP構築からサーバー設定まで</h3>
+        <p>コーディングだけでなく、ドメイン・サーバー周りの設定もチーム内で対応可能。外部発注を挟まず完結できます。</p>
+      </div>
+
+      <div class="value-card">
+        <span class="value-num">03</span>
+        <div class="value-icon"></div>
+        <h3>成果を意識したLP設計</h3>
+        <p>マーケティング視点を踏まえ、見た目だけでなく「コンバージョンする構成」を意識してページを設計します。</p>
+      </div>
+
+      <div class="value-card">
+        <span class="value-num">04</span>
+        <div class="value-icon"></div>
+        <h3>月額を見据えた運用体制</h3>
+        <p>単発の制作で終わらせず、改善・更新・新規LP追加まで見据えた継続運用の体制をあらかじめご用意します。</p>
+      </div>
+
+      <div class="value-card">
+        <span class="value-num">05</span>
+        <div class="value-icon"></div>
+        <h3>チームによる安定供給</h3>
+        <p>個人スキルに依存しないチーム体制のため、依頼量が増えても品質と納期を安定して保てます。</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="flow">
+  <div class="wrap">
+    <div class="section-label" style="color:var(--coral);">How We Proceed</div>
+    <h2 class="section-title">進め方・スケジュールイメージ</h2>
+    <div class="timeline">
+      <div class="t-item">
+        <div class="t-label">Step 01</div>
+        <h3>ご応募・ヒアリング</h3>
+        <p>自己紹介・実績・LP制作歴に加え、現在想定されているターゲットやゴールを簡単にお伺いします。</p>
+      </div>
+      <div class="t-item">
+        <div class="t-label">Step 02</div>
+        <h3>テスト依頼（11円）</h3>
+        <p>小さな実制作を通じて、デザインの方向性・コミュニケーションの相性をすり合わせます。合否に関わらず誠実に対応いたします。</p>
+      </div>
+      <div class="t-item">
+        <div class="t-label">Step 03</div>
+        <h3>単発でのご依頼</h3>
+        <p>実際のLP制作・画像編集業務を単発でお受けし、納期・品質・修正対応の流れを確認いただきます。</p>
+      </div>
+      <div class="t-item">
+        <div class="t-label">Step 04</div>
+        <h3>月額契約への移行</h3>
+        <p>単発での実績をもとに、月額10万円〜のご契約へ。継続的な画像制作・LP更新・サーバー管理まで伴走します。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="closing">
+  <div class="wrap">
+    <div class="closing-box">
+      <div class="section-label" style="text-align:left; display:block; margin-bottom:12px;">Next Action</div>
+      <h2>まずは11円のテスト依頼から、<br>一緒に始めませんか。</h2>
+      <p>
+        Kairosは、1回限りの受発注ではなく「育てていく関係」をつくることを大切にしています。
+        fds0725様のLP・画像制作を、継続的なパートナーとして支えさせてください。
+      </p>
+      <a href="#" class="cta-btn">応募フォームへ進む</a>
+      <div class="sign">Kairos — Web制作・システム開発チーム</div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  © Kairos. This is a proposal page for fds0725's project.
+</footer>
+
+</body>
+</html>
